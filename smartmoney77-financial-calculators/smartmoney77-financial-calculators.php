@@ -2,11 +2,11 @@
 /**
  * Plugin Name:       SmartMoney77 Financial Calculators
  * Plugin URI:        https://smartmoney77.com/en/embed
- * Description:       Embed 14 free multilingual financial calculators — compound interest, FIRE number, credit card payoff, stock history, and more. Supports 6 languages and 22 currencies.
- * Version:           1.0.0
- * Requires at least: 6.0
+ * Description:       Embed 31 free financial calculators from SmartMoney77: compound interest, FIRE, credit card payoff, S&P 500, Bitcoin, gold and more. 5 languages, 23 currencies, auto height.
+ * Version:           2.0.0
+ * Requires at least: 6.1
  * Requires PHP:      7.4
- * Tested up to:      6.9
+ * Tested up to:      7.2
  * Author:            SmartMoney77
  * Author URI:        https://smartmoney77.com
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@
  */
 
 /*
- * Copyright (C) 2024 SmartMoney77
+ * Copyright (C) 2024-2026 SmartMoney77
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SM77_VERSION', '1.0.0' );
+define( 'SM77_VERSION', '2.0.0' );
 define( 'SM77_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SM77_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SM77_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -62,17 +62,45 @@ function sm77_init() {
 add_action( 'plugins_loaded', 'sm77_init' );
 
 /**
- * Enqueue frontend styles.
+ * Load bundled translations (translate.wordpress.org packs take precedence).
+ *
+ * @return void
+ */
+function sm77_load_textdomain() {
+	load_plugin_textdomain( 'smartmoney77-financial-calculators', false, dirname( SM77_PLUGIN_BASENAME ) . '/languages' );
+}
+add_action( 'init', 'sm77_load_textdomain' );
+
+/**
+ * Register frontend assets. They are enqueued only where a calculator renders.
+ *
+ * @return void
+ */
+function sm77_register_assets() {
+	wp_register_style( 'sm77-frontend', SM77_PLUGIN_URL . 'assets/css/frontend.css', array(), SM77_VERSION );
+	wp_register_script(
+		'sm77-auto-height',
+		SM77_PLUGIN_URL . 'assets/js/auto-height.js',
+		array(),
+		SM77_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'init', 'sm77_register_assets' );
+
+/**
+ * Enqueue the frontend stylesheet on singular content that holds a calculator.
  *
  * @return void
  */
 function sm77_enqueue_frontend_styles() {
-	wp_enqueue_style(
-		'sm77-frontend',
-		SM77_PLUGIN_URL . 'assets/css/frontend.css',
-		array(),
-		SM77_VERSION
-	);
+	$post = get_post();
+	if ( is_singular() && $post && ( has_shortcode( $post->post_content, 'smartmoney77' ) || has_block( 'smartmoney77/calculator', $post ) ) ) {
+		wp_enqueue_style( 'sm77-frontend' );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'sm77_enqueue_frontend_styles' );
 

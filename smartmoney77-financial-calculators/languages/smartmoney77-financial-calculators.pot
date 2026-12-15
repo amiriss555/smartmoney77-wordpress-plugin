@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartMoney77 Financial Calculators 2.0.0\n"
+"Language: en\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: smartmoney77-financial-calculators\n"
+
+msgid "Settings"
+msgstr ""
+
+msgid "Hebrew"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Arabic"
+msgstr ""
+
+msgid "Spanish"
+msgstr ""
+
+msgid "Portuguese"
+msgstr ""
+
+msgid "English (India)"
+msgstr ""
+
+msgid "Financial Planning"
+msgstr ""
+
+msgid "Stocks & Indices"
+msgstr ""
+
+msgid "Crypto"
+msgstr ""
+
+msgid "Commodities"
+msgstr ""
+
+msgid "Powered by"
+msgstr ""
+
+msgid "SmartMoney77 Financial Calculators"
+msgstr ""
+
+msgid "SmartMoney77"
+msgstr ""
+
+msgid "Default Settings"
+msgstr ""
+
+msgid "Default Language"
+msgstr ""
+
+msgid "Default Height (px)"
+msgstr ""
+
+msgid "Automatic Height"
+msgstr ""
+
+msgid "Show Credit Link"
+msgstr ""
+
+msgid "Default Currency"
+msgstr ""
+
+msgid "Configure the default settings for embedded calculators. These can be overridden per shortcode or block."
+msgstr ""
+
+msgid "Auto-detect from WordPress locale"
+msgstr ""
+
+msgid "Leave at 0 to use each calculator's recommended height (listed below). Any other value applies to every calculator unless a shortcode or block sets its own height."
+msgstr ""
+
+msgid "Resize each calculator to fit its content, so visitors never scroll inside the frame (recommended)"
+msgstr ""
+
+msgid "Display \"Powered by SmartMoney77\" below embedded calculators (required by SmartMoney77 embed terms)"
+msgstr ""
+
+msgid "Leave empty for auto-detect"
+msgstr ""
+
+msgid "Currency code such as SAR, GBP, EUR, BRL, INR."
+msgstr ""
+
+msgid "Embed free financial calculators from SmartMoney77 on your WordPress site."
+msgstr ""
+
+msgid "Shortcode example:"
+msgstr ""
+
+msgid "Browse all calculators"
+msgstr ""
+
+msgid "Embed information"
+msgstr ""
+
+#, php-format
+msgid "Available Calculators (%d)"
+msgstr ""
+
+msgid "Calculator"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Height"
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+#, php-format
+msgid "SmartMoney77 Financial Calculators v%s"
+msgstr ""
+
+msgid "SmartMoney77: Please specify a valid calculator. See Settings > SmartMoney77 for available options."
+msgstr ""
+
+msgid "SmartMoney77: Please select a calculator in the block settings."
+msgstr ""
+
+msgid "— Select a calculator —"
+msgstr ""
+
+msgid "Auto-detect (recommended)"
+msgstr ""
+
+msgid "Auto (recommended)"
+msgstr ""
+
+msgid "This calculator does not support the selected language. It will fall back to English."
+msgstr ""
+
+msgid "Calculator Settings"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Currency"
+msgstr ""
+
+msgid "e.g., SAR, GBP, EUR"
+msgstr ""
+
+msgid "Show Scenarios"
+msgstr ""
+
+msgid "Scenario sections are enabled. Recommended height: 1200px."
+msgstr ""
+
+msgid "Enable additional scenario comparison sections."
+msgstr ""
+
+msgid "Display \"Powered by SmartMoney77\" below the calculator."
+msgstr ""
+
+msgid "SmartMoney77 Calculator"
+msgstr ""
+
+msgid "Select a financial calculator from the block settings panel on the right."
+msgstr ""

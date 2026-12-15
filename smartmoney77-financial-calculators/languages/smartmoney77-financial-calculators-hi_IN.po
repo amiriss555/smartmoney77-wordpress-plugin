@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartMoney77 Financial Calculators 2.0.0\n"
+"Language: hi_IN\n"
+"Language-Team: Hindi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: smartmoney77-financial-calculators\n"
+
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Hebrew"
+msgstr "हिब्रू"
+
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+msgid "Arabic"
+msgstr "अरबी"
+
+msgid "Spanish"
+msgstr "स्पेनिश"
+
+msgid "Portuguese"
+msgstr "पुर्तगाली"
+
+msgid "English (India)"
+msgstr "अंग्रेज़ी (भारत)"
+
+msgid "Financial Planning"
+msgstr "वित्तीय योजना"
+
+msgid "Stocks & Indices"
+msgstr "स्टॉक और सूचकांक"
+
+msgid "Crypto"
+msgstr "क्रिप्टो"
+
+msgid "Commodities"
+msgstr "कमोडिटीज़"
+
+msgid "Powered by"
+msgstr "द्वारा संचालित"
+
+msgid "SmartMoney77 Financial Calculators"
+msgstr "SmartMoney77 – वित्तीय कैलकुलेटर"
+
+msgid "SmartMoney77"
+msgstr "SmartMoney77"
+
+msgid "Default Settings"
+msgstr "डिफ़ॉल्ट सेटिंग्स"
+
+msgid "Default Language"
+msgstr "डिफ़ॉल्ट भाषा"
+
+msgid "Default Height (px)"
+msgstr "डिफ़ॉल्ट ऊंचाई (px)"
+
+msgid "Automatic Height"
+msgstr "स्वचालित ऊंचाई"
+
+msgid "Show Credit Link"
+msgstr "क्रेडिट लिंक दिखाएं"
+
+msgid "Default Currency"
+msgstr "डिफ़ॉल्ट मुद्रा"
+
+msgid "Configure the default settings for embedded calculators. These can be overridden per shortcode or block."
+msgstr "एम्बेडेड कैलकुलेटर के लिए डिफ़ॉल्ट सेटिंग्स कॉन्फ़िगर करें। इन्हें शॉर्टकोड या ब्लॉक में ओवरराइड किया जा सकता है।"
+
+msgid "Auto-detect from WordPress locale"
+msgstr "वर्डप्रेस भाषा से स्वतः पता लगाएं"
+
+msgid "Leave at 0 to use each calculator's recommended height (listed below). Any other value applies to every calculator unless a shortcode or block sets its own height."
+msgstr "हर कैलकुलेटर की सुझाई गई ऊंचाई (नीचे सूची में) इस्तेमाल करने के लिए 0 रखें। कोई और मान सभी कैलकुलेटर पर लागू होगा, जब तक कोई शॉर्टकोड या ब्लॉक अपनी ऊंचाई तय न करे।"
+
+msgid "Resize each calculator to fit its content, so visitors never scroll inside the frame (recommended)"
+msgstr "हर कैलकुलेटर को उसकी सामग्री के अनुसार आकार दें, ताकि विज़िटर को फ़्रेम के अंदर स्क्रॉल न करना पड़े (अनुशंसित)"
+
+msgid "Display \"Powered by SmartMoney77\" below embedded calculators (required by SmartMoney77 embed terms)"
+msgstr "कैलकुलेटर के नीचे \"SmartMoney77 द्वारा संचालित\" प्रदर्शित करें"
+
+msgid "Leave empty for auto-detect"
+msgstr "स्वतः पता लगाने के लिए खाली छोड़ें"
+
+msgid "Currency code such as SAR, GBP, EUR, BRL, INR."
+msgstr "मुद्रा कोड जैसे SAR, GBP, EUR, BRL, INR।"
+
+msgid "Embed free financial calculators from SmartMoney77 on your WordPress site."
+msgstr "अपनी वर्डप्रेस साइट पर SmartMoney77 के मुफ्त वित्तीय कैलकुलेटर एम्बेड करें।"
+
+msgid "Shortcode example:"
+msgstr "शॉर्टकोड उदाहरण:"
+
+msgid "Browse all calculators"
+msgstr "सभी कैलकुलेटर देखें"
+
+msgid "Embed information"
+msgstr "एम्बेड जानकारी"
+
+#, php-format
+msgid "Available Calculators (%d)"
+msgstr "उपलब्ध कैलकुलेटर (%d)"
+
+msgid "Calculator"
+msgstr "कैलकुलेटर"
+
+msgid "Shortcode"
+msgstr "शॉर्टकोड"
+
+msgid "Height"
+msgstr "ऊंचाई"
+
+msgid "Languages"
+msgstr "भाषाएं"
+
+#, php-format
+msgid "SmartMoney77 Financial Calculators v%s"
+msgstr "SmartMoney77 Financial Calculators v%s"
+
+msgid "SmartMoney77: Please specify a valid calculator. See Settings > SmartMoney77 for available options."
+msgstr "SmartMoney77: कृपया एक मान्य कैलकुलेटर बताएं। विकल्पों के लिए सेटिंग्स > SmartMoney77 देखें।"
+
+msgid "SmartMoney77: Please select a calculator in the block settings."
+msgstr "SmartMoney77: कृपया ब्लॉक सेटिंग्स में एक कैलकुलेटर चुनें।"
+
+msgid "— Select a calculator —"
+msgstr "— कैलकुलेटर चुनें —"
+
+msgid "Auto-detect (recommended)"
+msgstr "स्वतः पता लगाएं (अनुशंसित)"
+
+msgid "Auto (recommended)"
+msgstr "स्वचालित (अनुशंसित)"
+
+msgid "This calculator does not support the selected language. It will fall back to English."
+msgstr "यह कैलकुलेटर चयनित भाषा का समर्थन नहीं करता। अंग्रेज़ी का उपयोग किया जाएगा।"
+
+msgid "Calculator Settings"
+msgstr "कैलकुलेटर सेटिंग्स"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Currency"
+msgstr "मुद्रा"
+
+msgid "e.g., SAR, GBP, EUR"
+msgstr "उदा., SAR, GBP, EUR"
+
+msgid "Show Scenarios"
+msgstr "परिदृश्य दिखाएं"
+
+msgid "Scenario sections are enabled. Recommended height: 1200px."
+msgstr "परिदृश्य अनुभाग चालू हैं। सुझाई गई ऊंचाई: 1200px।"
+
+msgid "Enable additional scenario comparison sections."
+msgstr "अतिरिक्त परिदृश्य तुलना अनुभाग चालू करें।"
+
+msgid "Display \"Powered by SmartMoney77\" below the calculator."
+msgstr "कैलकुलेटर के नीचे \"SmartMoney77 द्वारा संचालित\" प्रदर्शित करें।"
+
+msgid "SmartMoney77 Calculator"
+msgstr "SmartMoney77 कैलकुलेटर"
+
+msgid "Select a financial calculator from the block settings panel on the right."
+msgstr "दाईं ओर सेटिंग्स पैनल से एक वित्तीय कैलकुलेटर चुनें।"

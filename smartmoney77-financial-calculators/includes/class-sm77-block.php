@@ -1,13 +1,13 @@
 <?php
 /**
- * Gutenberg block registration.
+ * Gutenberg block registration and server-side rendering.
  *
  * @package SmartMoney77_Calculators
  * @license GPL-2.0-or-later
  */
 
 /*
- * Copyright (C) 2024 SmartMoney77
+ * Copyright (C) 2024-2026 SmartMoney77
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -41,17 +41,41 @@ class SM77_Block {
 	}
 
 	/**
-	 * Register the Gutenberg block.
+	 * Register the Gutenberg block and hand the calculator list to the editor.
 	 *
 	 * @return void
 	 */
 	public static function register_block() {
-		register_block_type(
+		$block = register_block_type(
 			SM77_PLUGIN_DIR . 'src/block',
 			array(
 				'render_callback' => array( __CLASS__, 'render_block' ),
 			)
 		);
+
+		if ( ! $block || empty( $block->editor_script_handles ) ) {
+			return;
+		}
+
+		$handle = $block->editor_script_handles[0];
+		$lang   = sm77_get_admin_lang();
+		$calcs  = array();
+		foreach ( sm77_get_calculators() as $slug => $calc ) {
+			$calcs[] = array(
+				'slug'   => $slug,
+				'name'   => sm77_get_calculator_name( $slug, $lang ),
+				'group'  => $calc['group'],
+				'height' => (int) $calc['height'],
+				'langs'  => $calc['langs'],
+			);
+		}
+		$data = array(
+			'calculators' => $calcs,
+			'groups'      => sm77_get_group_labels(),
+			'languages'   => sm77_get_languages(),
+		);
+		wp_add_inline_script( $handle, 'window.sm77BlockData = ' . wp_json_encode( $data ) . ';', 'before' );
+		wp_set_script_translations( $handle, 'smartmoney77-financial-calculators', SM77_PLUGIN_DIR . 'languages' );
 	}
 
 	/**
@@ -61,85 +85,16 @@ class SM77_Block {
 	 * @return string HTML output.
 	 */
 	public static function render_block( $attributes ) {
-		$calculator = isset( $attributes['calculator'] ) ? sanitize_text_field( $attributes['calculator'] ) : '';
-		$lang       = isset( $attributes['lang'] ) ? sanitize_text_field( $attributes['lang'] ) : '';
-		$height     = isset( $attributes['height'] ) ? absint( $attributes['height'] ) : 0;
-		$currency   = isset( $attributes['currency'] ) ? sanitize_text_field( $attributes['currency'] ) : '';
-		$scenarios  = ! empty( $attributes['scenarios'] ) ? '1' : '';
-		$show_credit_override = isset( $attributes['showCredit'] ) ? $attributes['showCredit'] : null;
-
-		$calcs = sm77_get_calculators();
-
-		// Validate calculator slug.
-		if ( empty( $calculator ) || ! isset( $calcs[ $calculator ] ) ) {
-			if ( current_user_can( 'edit_posts' ) ) {
-				return '<p style="color:#d63638;font-weight:bold;">'
-					. esc_html__(
-						'SmartMoney77: Please select a calculator in the block settings.',
-						'smartmoney77-financial-calculators'
-					)
-					. '</p>';
-			}
-			return '';
-		}
-
-		$calc = $calcs[ $calculator ];
-
-		// Determine language.
-		if ( empty( $lang ) || 'auto' === $lang ) {
-			$lang = sm77_get_default_lang();
-		}
-		if ( ! in_array( $lang, $calc['langs'], true ) ) {
-			$lang = 'en';
-		}
-
-		// Height logic: 1) block param, 2) settings default, 3) per-calculator.
-		$scenarios_enabled = ! empty( $scenarios );
-		$settings          = get_option( 'sm77_settings', sm77_get_defaults() );
-		if ( 0 === $height ) {
-			if ( $scenarios_enabled ) {
-				$height = 1200;
-			} elseif ( ! empty( $settings['default_height'] ) && absint( $settings['default_height'] ) > 0 ) {
-				$height = absint( $settings['default_height'] );
-			} else {
-				$height = $calc['height'];
-			}
-		}
-
-		// Currency fallback.
-		if ( empty( $currency ) ) {
-			$currency = isset( $settings['default_currency'] ) ? sanitize_text_field( $settings['default_currency'] ) : '';
-		}
-
-		// Build URL.
-		$url   = sm77_build_iframe_url( $calculator, $lang, $currency, $scenarios_enabled );
-		$title = $calc['name'] . ' — SmartMoney77';
-
-		$output  = '<div class="sm77-calculator-wrap" style="max-width:100%;margin:0 auto;">';
-		$output .= '<iframe src="' . esc_url( $url ) . '" ';
-		$output .= 'width="100%" height="' . esc_attr( $height ) . '" ';
-		$output .= 'frameborder="0" ';
-		$output .= 'style="border-radius:12px;border:1px solid #e5e7eb;" ';
-		$output .= 'loading="lazy" ';
-		$output .= 'title="' . esc_attr( $title ) . '" ';
-		$output .= 'allow="clipboard-write">';
-		$output .= '</iframe>';
-
-		// Credit link — check per-block override, else use global setting.
-		if ( null !== $show_credit_override ) {
-			$show_credit = (bool) $show_credit_override;
-		} else {
-			$show_credit = ! isset( $settings['show_credit'] ) || ! empty( $settings['show_credit'] );
-		}
-
-		if ( $show_credit ) {
-			$output .= '<p style="text-align:center;margin-top:8px;font-size:13px;opacity:0.7;">';
-			$output .= esc_html__( 'Powered by', 'smartmoney77-financial-calculators' ) . ' ';
-			$output .= '<a href="' . esc_url( 'https://smartmoney77.com' ) . '" target="_blank" rel="noopener noreferrer">SmartMoney77</a>';
-			$output .= '</p>';
-		}
-
-		$output .= '</div>';
-		return $output;
+		return sm77_render_embed(
+			array(
+				'calculator'  => isset( $attributes['calculator'] ) ? $attributes['calculator'] : '',
+				'lang'        => isset( $attributes['lang'] ) ? $attributes['lang'] : '',
+				'height'      => isset( $attributes['height'] ) ? absint( $attributes['height'] ) : 0,
+				'currency'    => isset( $attributes['currency'] ) ? $attributes['currency'] : '',
+				'scenarios'   => ! empty( $attributes['scenarios'] ),
+				'show_credit' => isset( $attributes['showCredit'] ) ? (bool) $attributes['showCredit'] : null,
+				'error'       => __( 'SmartMoney77: Please select a calculator in the block settings.', 'smartmoney77-financial-calculators' ),
+			)
+		);
 	}
 }

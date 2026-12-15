@@ -1,0 +1,619 @@
+[
+ {
+  "slug": "latte-factor",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מחיר הקפה",
+   "en": "Latte Factor Calculator",
+   "ar": "حاسبة تكلفة القهوة",
+   "es": "Calculadora del Factor Latte",
+   "pt": "Calculadora do Fator Latte",
+   "in": "Latte Factor Calculator"
+  }
+ },
+ {
+  "slug": "fire-number",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון החופש הכלכלי",
+   "en": "FIRE Number Calculator",
+   "ar": "حاسبة الحرية المالية",
+   "es": "Calculadora FIRE",
+   "pt": "Calculadora FIRE",
+   "in": "FIRE Number Calculator"
+  }
+ },
+ {
+  "slug": "cost-of-waiting",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון הזמן האבוד",
+   "en": "Cost of Waiting Calculator",
+   "ar": "حاسبة تكلفة الانتظار",
+   "es": "Calculadora del Costo de Esperar",
+   "pt": "Calculadora do Custo da Espera",
+   "in": "Cost of Waiting Calculator"
+  }
+ },
+ {
+  "slug": "young-millionaire",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון המיליונר הצעיר",
+   "en": "Young Millionaire Calculator",
+   "ar": "حاسبة المليونير الشاب",
+   "es": "Calculadora del Joven Millonario",
+   "pt": "Calculadora do Jovem Milionário",
+   "in": "Crorepati Calculator"
+  }
+ },
+ {
+  "slug": "inflation-check",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון אינפלציה בפרצוף",
+   "en": "Inflation Calculator",
+   "ar": "حاسبة واقع التضخم",
+   "es": "Calculadora de Inflación",
+   "pt": "Calculadora de Inflação",
+   "in": "Inflation Calculator"
+  }
+ },
+ {
+  "slug": "compound-interest",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון ריבית דריבית",
+   "en": "Compound Interest Calculator",
+   "ar": "حاسبة الفائدة المركبة",
+   "es": "Calculadora de Interés Compuesto",
+   "pt": "Calculadora de Juros Compostos",
+   "in": "Compound Interest Calculator"
+  }
+ },
+ {
+  "slug": "killer-fees",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון דמי ניהול",
+   "en": "Killer Fees Calculator",
+   "ar": "حاسبة الرسوم القاتلة",
+   "es": "Calculadora de Comisiones",
+   "pt": "Calculadora de Taxas",
+   "in": "Expense Ratio Calculator"
+  }
+ },
+ {
+  "slug": "education-roi",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון החזר על לימודים",
+   "en": "Education ROI Calculator",
+   "ar": "حاسبة عائد التعليم",
+   "es": "Calculadora de ROI Educativo",
+   "pt": "Calculadora de ROI Educacional",
+   "in": "Education ROI Calculator"
+  }
+ },
+ {
+  "slug": "work-hours",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון שעות עבודה",
+   "en": "Work Hours Calculator",
+   "ar": "حاسبة ساعات العمل",
+   "es": "Calculadora de Horas de Trabajo",
+   "pt": "Calculadora de Horas de Trabalho",
+   "in": "Work Hours Calculator"
+  }
+ },
+ {
+  "slug": "housing-vs-stocks",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון דירה מול בורסה",
+   "en": "Housing vs. Stocks Calculator",
+   "ar": "حاسبة العقار مقابل الأسهم",
+   "es": "Calculadora Vivienda vs. Acciones",
+   "pt": "Calculadora Imóveis vs. Ações",
+   "in": "Flat vs. SIP Calculator"
+  }
+ },
+ {
+  "slug": "digital-nomad",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון נוודות דיגיטלית",
+   "en": "Digital Nomad Calculator",
+   "ar": "حاسبة الرحالة الرقمي",
+   "es": "Calculadora Nómada Digital",
+   "pt": "Calculadora Nômade Digital",
+   "in": "Digital Nomad Calculator"
+  }
+ },
+ {
+  "slug": "zakat-calculator",
+  "group": "financial-planning",
+  "langs": [
+   "en",
+   "ar",
+   "in"
+  ],
+  "names": {
+   "he": "Zakat Calculator",
+   "en": "Zakat Calculator",
+   "ar": "حاسبة الزكاة",
+   "es": "Zakat Calculator",
+   "pt": "Zakat Calculator",
+   "in": "Zakat Calculator"
+  }
+ },
+ {
+  "slug": "credit-card",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון כרטיס אשראי",
+   "en": "Credit Card Calculator",
+   "ar": "حاسبة بطاقة الائتمان",
+   "es": "Calculadora de Tarjeta de Crédito",
+   "pt": "Calculadora de Cartão de Crédito",
+   "in": "Credit Card EMI Calculator"
+  }
+ },
+ {
+  "slug": "emergency-fund",
+  "group": "financial-planning",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון קרן חירום",
+   "en": "Emergency Fund Calculator",
+   "ar": "حاسبة صندوق الطوارئ",
+   "es": "Calculadora de Fondo de Emergencia",
+   "pt": "Calculadora de Reserva de Emergência",
+   "in": "Emergency Fund Calculator"
+  }
+ },
+ {
+  "slug": "sp500-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון S&P 500",
+   "en": "S&P 500 Calculator",
+   "ar": "حاسبة S&P 500",
+   "es": "Calculadora S&P 500",
+   "pt": "Calculadora S&P 500",
+   "in": "S&P 500 Calculator"
+  }
+ },
+ {
+  "slug": "nasdaq100-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מדד Nasdaq 100",
+   "en": "Nasdaq 100 Calculator",
+   "ar": "حاسبة مؤشر Nasdaq 100",
+   "es": "Calculadora del Nasdaq 100",
+   "pt": "Calculadora Nasdaq 100",
+   "in": "Nasdaq 100 Calculator"
+  }
+ },
+ {
+  "slug": "nvidia-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Nvidia",
+   "en": "Nvidia Stock Calculator",
+   "ar": "حاسبة سهم Nvidia",
+   "es": "Calculadora de Nvidia",
+   "pt": "Calculadora Nvidia",
+   "in": "Nvidia Stock Calculator"
+  }
+ },
+ {
+  "slug": "microsoft-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Microsoft",
+   "en": "Microsoft Stock Calculator",
+   "ar": "حاسبة سهم Microsoft",
+   "es": "Calculadora de Microsoft",
+   "pt": "Calculadora Microsoft",
+   "in": "Microsoft Stock Calculator"
+  }
+ },
+ {
+  "slug": "meta-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Meta",
+   "en": "Meta Stock Calculator",
+   "ar": "حاسبة سهم Meta",
+   "es": "Calculadora de Meta",
+   "pt": "Calculadora Meta",
+   "in": "Meta Stock Calculator"
+  }
+ },
+ {
+  "slug": "apple-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Apple",
+   "en": "Apple Stock Calculator",
+   "ar": "حاسبة سهم Apple",
+   "es": "Calculadora de Apple",
+   "pt": "Calculadora Apple",
+   "in": "Apple Stock Calculator"
+  }
+ },
+ {
+  "slug": "tesla-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Tesla",
+   "en": "Tesla Stock Calculator",
+   "ar": "حاسبة سهم Tesla",
+   "es": "Calculadora de Tesla",
+   "pt": "Calculadora Tesla",
+   "in": "Tesla Stock Calculator"
+  }
+ },
+ {
+  "slug": "amazon-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Amazon",
+   "en": "Amazon Stock Calculator",
+   "ar": "حاسبة سهم Amazon",
+   "es": "Calculadora de Amazon",
+   "pt": "Calculadora Amazon",
+   "in": "Amazon Stock Calculator"
+  }
+ },
+ {
+  "slug": "google-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Google",
+   "en": "Google Stock Calculator",
+   "ar": "حاسبة سهم Google",
+   "es": "Calculadora de Google",
+   "pt": "Calculadora Google",
+   "in": "Google Stock Calculator"
+  }
+ },
+ {
+  "slug": "netflix-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית Netflix",
+   "en": "Netflix Stock Calculator",
+   "ar": "حاسبة سهم Netflix",
+   "es": "Calculadora de Netflix",
+   "pt": "Calculadora Netflix",
+   "in": "Netflix Stock Calculator"
+  }
+ },
+ {
+  "slug": "amd-stock-history",
+  "group": "stocks",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מניית AMD",
+   "en": "AMD Stock Calculator",
+   "ar": "حاسبة سهم AMD",
+   "es": "Calculadora de AMD",
+   "pt": "Calculadora AMD",
+   "in": "AMD Stock Calculator"
+  }
+ },
+ {
+  "slug": "bitcoin-history",
+  "group": "crypto",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון ביטקוין",
+   "en": "Bitcoin Investment Calculator",
+   "ar": "حاسبة البيتكوين",
+   "es": "Calculadora de Bitcoin",
+   "pt": "Calculadora de Bitcoin",
+   "in": "Bitcoin Investment Calculator"
+  }
+ },
+ {
+  "slug": "ethereum-history",
+  "group": "crypto",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון אתריום (Ethereum)",
+   "en": "Ethereum Investment Calculator",
+   "ar": "حاسبة Ethereum",
+   "es": "Calculadora de Ethereum",
+   "pt": "Calculadora Ethereum",
+   "in": "Ethereum Investment Calculator"
+  }
+ },
+ {
+  "slug": "solana-history",
+  "group": "crypto",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון סולנה (Solana)",
+   "en": "Solana Investment Calculator",
+   "ar": "حاسبة Solana",
+   "es": "Calculadora de Solana",
+   "pt": "Calculadora Solana",
+   "in": "Solana Investment Calculator"
+  }
+ },
+ {
+  "slug": "gold-price-history",
+  "group": "commodities",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מחיר הזהב",
+   "en": "Gold Price Calculator",
+   "ar": "حاسبة سعر الذهب",
+   "es": "Calculadora del Precio del Oro",
+   "pt": "Calculadora do Preço do Ouro",
+   "in": "Gold Price Calculator"
+  }
+ },
+ {
+  "slug": "silver-price-history",
+  "group": "commodities",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון השקעה בכסף (Silver)",
+   "en": "Silver Price Calculator",
+   "ar": "حاسبة سعر الفضة",
+   "es": "Calculadora del Precio de la Plata",
+   "pt": "Calculadora do Preço da Prata",
+   "in": "Silver Price Calculator"
+  }
+ },
+ {
+  "slug": "oil-price-history",
+  "group": "commodities",
+  "langs": [
+   "he",
+   "en",
+   "ar",
+   "es",
+   "pt",
+   "in"
+  ],
+  "names": {
+   "he": "מחשבון מחיר הנפט",
+   "en": "Oil Price Calculator",
+   "ar": "حاسبة سعر النفط",
+   "es": "Calculadora del Precio del Petróleo",
+   "pt": "Calculadora do Preço do Petróleo",
+   "in": "Oil Price Calculator"
+  }
+ }
+]

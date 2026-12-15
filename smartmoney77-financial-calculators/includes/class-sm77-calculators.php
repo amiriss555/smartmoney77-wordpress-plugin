@@ -7,7 +7,7 @@
  */
 
 /*
- * Copyright (C) 2024 SmartMoney77
+ * Copyright (C) 2024-2026 SmartMoney77
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -27,109 +27,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Returns the full calculator registry.
  *
+ * Names, slugs, order and languages come from the SmartMoney77 site itself
+ * (see tools/build_registry.py), so the plugin always matches the site.
+ *
  * @return array Associative array of calculator slug => data.
  */
 function sm77_get_calculators() {
-	return array(
-		'latte-factor'      => array(
-			'name'   => 'Latte Factor Calculator',
-			'key'    => 'latte',
-			'height' => 600,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'fire-number'       => array(
-			'name'   => 'FIRE Number Calculator',
-			'key'    => 'fire',
-			'height' => 800,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'cost-of-waiting'   => array(
-			'name'   => 'Cost of Waiting Calculator',
-			'key'    => 'waiting',
-			'height' => 700,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'young-millionaire' => array(
-			'name'   => 'Young Millionaire Calculator',
-			'key'    => 'youngMillionaire',
-			'height' => 700,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'inflation-check'   => array(
-			'name'   => 'Inflation Check Calculator',
-			'key'    => 'inflation',
-			'height' => 700,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'compound-interest' => array(
-			'name'   => 'Compound Interest Calculator',
-			'key'    => 'compound',
-			'height' => 700,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'killer-fees'       => array(
-			'name'   => 'Killer Fees Calculator',
-			'key'    => 'fees',
-			'height' => 700,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'education-roi'     => array(
-			'name'   => 'Education ROI Calculator',
-			'key'    => 'education',
-			'height' => 800,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'work-hours'        => array(
-			'name'   => 'Work Hours Calculator',
-			'key'    => 'workHours',
-			'height' => 700,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'housing-vs-stocks' => array(
-			'name'   => 'Housing vs. Stocks Calculator',
-			'key'    => 'housing',
-			'height' => 800,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'digital-nomad'     => array(
-			'name'   => 'Digital Nomad Calculator',
-			'key'    => 'nomad',
-			'height' => 800,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'zakat-calculator'  => array(
-			'name'   => 'Zakat Calculator',
-			'key'    => 'zakat',
-			'height' => 700,
-			'group'  => 'islamic',
-			'langs'  => array( 'en', 'ar', 'in' ),
-		),
-		'credit-card'       => array(
-			'name'   => 'Credit Card Calculator',
-			'key'    => 'creditCard',
-			'height' => 800,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-		'emergency-fund'    => array(
-			'name'   => 'Emergency Fund Calculator',
-			'key'    => 'emergencyFund',
-			'height' => 800,
-			'group'  => 'financial',
-			'langs'  => array( 'he', 'en', 'ar', 'es', 'pt', 'in' ),
-		),
-	);
+	static $calculators = null;
+	if ( null === $calculators ) {
+		$calculators = require SM77_PLUGIN_DIR . 'includes/calculators-data.php';
+	}
+	return $calculators;
+}
+
+/**
+ * Supported language codes, in the order the site lists its editions.
+ *
+ * @return string[]
+ */
+function sm77_get_lang_codes() {
+	return array( 'he', 'en', 'ar', 'es', 'pt', 'in' );
 }
 
 /**
@@ -149,46 +66,58 @@ function sm77_get_languages() {
 }
 
 /**
- * Detect language from WordPress locale.
+ * Translated labels for the calculator groups.
  *
+ * @return array Associative array of group key => label.
+ */
+function sm77_get_group_labels() {
+	return array(
+		'financial'   => __( 'Financial Planning', 'smartmoney77-financial-calculators' ),
+		'stocks'      => __( 'Stocks & Indices', 'smartmoney77-financial-calculators' ),
+		'crypto'      => __( 'Crypto', 'smartmoney77-financial-calculators' ),
+		'commodities' => __( 'Commodities', 'smartmoney77-financial-calculators' ),
+	);
+}
+
+/**
+ * Calculator display name in a language, falling back to English.
+ *
+ * @param string $slug Calculator slug.
+ * @param string $lang Language code.
+ * @return string Name, or an empty string for an unknown slug.
+ */
+function sm77_get_calculator_name( $slug, $lang ) {
+	$calcs = sm77_get_calculators();
+	if ( ! isset( $calcs[ $slug ] ) ) {
+		return '';
+	}
+	$names = $calcs[ $slug ]['name'];
+	if ( ! empty( $names[ $lang ] ) ) {
+		return $names[ $lang ];
+	}
+	return $names['en'];
+}
+
+/**
+ * Language for admin screens: the calculator language matching the admin locale.
+ *
+ * @return string Language code.
+ */
+function sm77_get_admin_lang() {
+	return sm77_lang_from_locale( get_user_locale() );
+}
+
+/**
+ * Map a WordPress locale to a SmartMoney77 edition.
+ *
+ * @param string $locale WordPress locale such as he_IL or pt_BR.
  * @return string Language code (he, en, ar, es, pt, in).
  */
-function sm77_get_lang_from_locale() {
-	$locale = get_locale();
-	$map    = array(
-		'he_IL' => 'he',
-		'en_US' => 'en',
-		'en_GB' => 'en',
-		'en_AU' => 'en',
-		'en_CA' => 'en',
-		'en_NZ' => 'en',
-		'ar'    => 'ar',
-		'ar_SA' => 'ar',
-		'ar_AE' => 'ar',
-		'ar_EG' => 'ar',
-		'ar_MA' => 'ar',
-		'ar_JO' => 'ar',
-		'ar_KW' => 'ar',
-		'ar_QA' => 'ar',
-		'ar_BH' => 'ar',
-		'es_ES' => 'es',
-		'es_MX' => 'es',
-		'es_AR' => 'es',
-		'es_CL' => 'es',
-		'es_CO' => 'es',
-		'es_PE' => 'es',
-		'pt_BR' => 'pt',
-		'pt_PT' => 'pt',
-		'hi_IN' => 'in',
-		'bn_IN' => 'in',
-		'en_IN' => 'in',
-	);
-
-	if ( isset( $map[ $locale ] ) ) {
-		return $map[ $locale ];
+function sm77_lang_from_locale( $locale ) {
+	if ( in_array( $locale, array( 'en_IN', 'hi_IN', 'hi', 'bn_IN', 'bn_BD', 'mr', 'ta_IN', 'te', 'gu', 'kn', 'ml_IN', 'pa_IN' ), true ) ) {
+		return 'in';
 	}
-
-	$prefix     = substr( $locale, 0, 2 );
+	$prefix     = strtolower( substr( (string) $locale, 0, 2 ) );
 	$prefix_map = array(
 		'he' => 'he',
 		'ar' => 'ar',
@@ -197,8 +126,16 @@ function sm77_get_lang_from_locale() {
 		'hi' => 'in',
 		'bn' => 'in',
 	);
-
 	return isset( $prefix_map[ $prefix ] ) ? $prefix_map[ $prefix ] : 'en';
+}
+
+/**
+ * Detect language from the site's WordPress locale.
+ *
+ * @return string Language code (he, en, ar, es, pt, in).
+ */
+function sm77_get_lang_from_locale() {
+	return sm77_lang_from_locale( get_locale() );
 }
 
 /**
@@ -211,7 +148,7 @@ function sm77_get_lang_from_locale() {
  * @return string Full embed URL.
  */
 function sm77_build_iframe_url( $slug, $lang, $currency = '', $scenarios = false ) {
-	$base = 'https://smartmoney77.com/' . $lang . '/embed/' . $slug;
+	$base = 'https://smartmoney77.com/' . rawurlencode( $lang ) . '/embed/' . rawurlencode( $slug );
 
 	$params = array(
 		'utm_source'   => 'wordpress',
@@ -236,7 +173,7 @@ function sm77_build_iframe_url( $slug, $lang, $currency = '', $scenarios = false
  * @return string Language code.
  */
 function sm77_get_default_lang() {
-	$settings = get_option( 'sm77_settings', array() );
+	$settings = sm77_get_settings();
 	if ( ! empty( $settings['default_lang'] ) && 'auto' !== $settings['default_lang'] ) {
 		return $settings['default_lang'];
 	}
@@ -246,13 +183,167 @@ function sm77_get_default_lang() {
 /**
  * Get the default settings.
  *
+ * A default_height of 0 means "use each calculator's recommended height".
+ *
  * @return array Default settings.
  */
 function sm77_get_defaults() {
 	return array(
 		'default_lang'     => 'auto',
-		'default_height'   => 700,
+		'default_height'   => 0,
+		'auto_height'      => 1,
 		'show_credit'      => 1,
 		'default_currency' => '',
 	);
+}
+
+/**
+ * Saved settings merged over the defaults.
+ *
+ * Sites upgraded from 1.0.0 have default_height 700 saved, which used to
+ * override every calculator's own height; that value is treated as "auto".
+ *
+ * @return array Settings.
+ */
+function sm77_get_settings() {
+	$saved = get_option( 'sm77_settings', array() );
+	if ( ! is_array( $saved ) ) {
+		$saved = array();
+	}
+	$settings = array_merge( sm77_get_defaults(), $saved );
+	if ( empty( $saved['settings_version'] ) && 700 === absint( $settings['default_height'] ) ) {
+		$settings['default_height'] = 0;
+	}
+	return $settings;
+}
+
+/**
+ * Normalise a currency code: three ASCII letters, upper case, or empty.
+ *
+ * @param string $currency Raw currency input.
+ * @return string Currency code or empty string.
+ */
+function sm77_sanitize_currency( $currency ) {
+	$currency = strtoupper( sanitize_text_field( (string) $currency ) );
+	return preg_match( '/^[A-Z]{3}$/', $currency ) ? $currency : '';
+}
+
+/**
+ * Render an embedded calculator. Shared by the shortcode and the block.
+ *
+ * @param array $args {
+ *     Embed arguments.
+ *
+ *     @type string    $calculator  Calculator slug.
+ *     @type string    $lang        Language code, '' or 'auto' for the default.
+ *     @type int       $height      Height in px, 0 for automatic.
+ *     @type string    $width       CSS max-width of the wrapper.
+ *     @type string    $currency    Currency code.
+ *     @type bool      $scenarios   Show scenario sections.
+ *     @type bool|null $show_credit Per-embed credit override, null for the setting.
+ *     @type string    $error       Message shown to editors for a missing calculator.
+ * }
+ * @return string HTML output.
+ */
+function sm77_render_embed( $args ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'calculator'  => '',
+			'lang'        => '',
+			'height'      => 0,
+			'width'       => '100%',
+			'currency'    => '',
+			'scenarios'   => false,
+			'show_credit' => null,
+			'error'       => '',
+		)
+	);
+
+	$calcs = sm77_get_calculators();
+	$slug  = sanitize_key( $args['calculator'] );
+
+	if ( '' === $slug || ! isset( $calcs[ $slug ] ) ) {
+		if ( current_user_can( 'edit_posts' ) && '' !== $args['error'] ) {
+			return '<p class="sm77-error" style="color:#d63638;font-weight:bold;">' . esc_html( $args['error'] ) . '</p>';
+		}
+		return '';
+	}
+
+	$calc     = $calcs[ $slug ];
+	$settings = sm77_get_settings();
+
+	// Language: explicit, then default; unsupported falls back to English.
+	$lang = sanitize_key( $args['lang'] );
+	if ( '' === $lang || 'auto' === $lang ) {
+		$lang = sm77_get_default_lang();
+	}
+	if ( ! in_array( $lang, sm77_get_lang_codes(), true ) || ! in_array( $lang, $calc['langs'], true ) ) {
+		$lang = 'en';
+	}
+
+	$currency = sm77_sanitize_currency( $args['currency'] );
+	if ( '' === $currency ) {
+		$currency = sm77_sanitize_currency( $settings['default_currency'] );
+	}
+
+	$scenarios = (bool) $args['scenarios'];
+
+	// Height: 1) embed param, 2) scenarios, 3) settings default, 4) per-calculator.
+	$height = absint( $args['height'] );
+	if ( 0 === $height ) {
+		if ( $scenarios ) {
+			$height = max( 1200, (int) $calc['height'] );
+		} elseif ( absint( $settings['default_height'] ) > 0 ) {
+			$height = absint( $settings['default_height'] );
+		} else {
+			$height = (int) $calc['height'];
+		}
+	}
+
+	$width = sanitize_text_field( $args['width'] );
+	if ( ! preg_match( '/^\d+(\.\d+)?(px|%|rem|em|vw)$/', $width ) ) {
+		$width = '100%';
+	}
+
+	$url   = sm77_build_iframe_url( $slug, $lang, $currency, $scenarios );
+	$title = sm77_get_calculator_name( $slug, $lang ) . ' — SmartMoney77';
+
+	if ( ! empty( $settings['auto_height'] ) ) {
+		wp_enqueue_script( 'sm77-auto-height' );
+	}
+
+	$output  = '<div class="sm77-calculator-wrap" style="max-width:' . esc_attr( $width ) . ';margin:0 auto;">';
+	$output .= '<iframe class="sm77-calculator-frame" src="' . esc_url( $url ) . '" ';
+	$output .= 'width="100%" height="' . esc_attr( $height ) . '" ';
+	$output .= 'style="border:1px solid #e5e7eb;border-radius:12px;" ';
+	$output .= 'loading="lazy" ';
+	$output .= 'title="' . esc_attr( $title ) . '" ';
+	$output .= 'allow="clipboard-write">';
+	$output .= '</iframe>';
+
+	if ( null !== $args['show_credit'] ) {
+		$show_credit = (bool) $args['show_credit'];
+	} else {
+		$show_credit = ! empty( $settings['show_credit'] );
+	}
+
+	if ( $show_credit ) {
+		$credit_url = add_query_arg(
+			array(
+				'utm_source'   => 'wordpress',
+				'utm_medium'   => 'plugin',
+				'utm_campaign' => 'credit',
+			),
+			'https://smartmoney77.com/' . rawurlencode( $lang )
+		);
+		$output    .= '<p class="sm77-credit" style="text-align:center;margin-top:8px;font-size:13px;opacity:0.7;">';
+		$output    .= esc_html__( 'Powered by', 'smartmoney77-financial-calculators' ) . ' ';
+		$output    .= '<a href="' . esc_url( $credit_url ) . '" target="_blank" rel="noopener">SmartMoney77</a>';
+		$output    .= '</p>';
+	}
+
+	$output .= '</div>';
+
+	return $output;
 }

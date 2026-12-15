@@ -21,24 +21,14 @@
 	var ServerSideRender = serverSideRender;
 
 	/**
-	 * Calculator registry — must match PHP sm77_get_calculators().
+	 * Calculator list, group labels and languages come from PHP
+	 * (sm77_get_calculators()), so the editor and the frontend share one list.
 	 */
-	var calculators = {
-		'latte-factor':      { name: 'Latte Factor Calculator',      height: 600, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'fire-number':       { name: 'FIRE Number Calculator',       height: 800, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'cost-of-waiting':   { name: 'Cost of Waiting Calculator',   height: 700, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'young-millionaire': { name: 'Young Millionaire Calculator', height: 700, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'inflation-check':   { name: 'Inflation Check Calculator',   height: 700, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'compound-interest': { name: 'Compound Interest Calculator', height: 700, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'killer-fees':       { name: 'Killer Fees Calculator',       height: 700, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'education-roi':     { name: 'Education ROI Calculator',     height: 800, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'work-hours':        { name: 'Work Hours Calculator',        height: 700, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'housing-vs-stocks': { name: 'Housing vs. Stocks Calculator', height: 800, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'digital-nomad':     { name: 'Digital Nomad Calculator',     height: 800, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'zakat-calculator':  { name: 'Zakat Calculator',             height: 700, group: 'islamic',   langs: [ 'en', 'ar', 'in' ] },
-		'credit-card':       { name: 'Credit Card Calculator',       height: 800, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] },
-		'emergency-fund':    { name: 'Emergency Fund Calculator',    height: 800, group: 'financial', langs: [ 'he', 'en', 'ar', 'es', 'pt', 'in' ] }
-	};
+	var data        = window.sm77BlockData || { calculators: [], groups: {}, languages: {} };
+	var calculators = {};
+	data.calculators.forEach( function ( calc ) {
+		calculators[ calc.slug ] = calc;
+	} );
 
 	/**
 	 * Build calculator dropdown options grouped by category.
@@ -47,26 +37,18 @@
 		var options = [
 			{ label: __( '— Select a calculator —', 'smartmoney77-financial-calculators' ), value: '' }
 		];
-
-		// Financial Planning group.
-		var financialCalcs = [];
-		var islamicCalcs   = [];
-
-		Object.keys( calculators ).forEach( function ( slug ) {
-			var calc = calculators[ slug ];
-			var item = { label: calc.name, value: slug };
-			if ( calc.group === 'islamic' ) {
-				islamicCalcs.push( item );
-			} else {
-				financialCalcs.push( item );
+		Object.keys( data.groups ).forEach( function ( group ) {
+			var items = data.calculators.filter( function ( calc ) {
+				return calc.group === group;
+			} );
+			if ( ! items.length ) {
+				return;
 			}
+			options.push( { label: '— ' + data.groups[ group ] + ' —', value: '__' + group, disabled: true } );
+			items.forEach( function ( calc ) {
+				options.push( { label: calc.name, value: calc.slug } );
+			} );
 		} );
-
-		options.push( { label: '— ' + __( 'Financial Planning', 'smartmoney77-financial-calculators' ) + ' —', value: '', disabled: true } );
-		options = options.concat( financialCalcs );
-		options.push( { label: '— ' + __( 'Islamic Finance', 'smartmoney77-financial-calculators' ) + ' —', value: '', disabled: true } );
-		options = options.concat( islamicCalcs );
-
 		return options;
 	}
 
@@ -74,14 +56,11 @@
 	 * Language options.
 	 */
 	var languageOptions = [
-		{ label: __( 'Auto-detect (recommended)', 'smartmoney77-financial-calculators' ), value: 'auto' },
-		{ label: __( 'Hebrew', 'smartmoney77-financial-calculators' ),         value: 'he' },
-		{ label: __( 'English', 'smartmoney77-financial-calculators' ),        value: 'en' },
-		{ label: __( 'Arabic', 'smartmoney77-financial-calculators' ),         value: 'ar' },
-		{ label: __( 'Spanish', 'smartmoney77-financial-calculators' ),        value: 'es' },
-		{ label: __( 'Portuguese', 'smartmoney77-financial-calculators' ),     value: 'pt' },
-		{ label: __( 'English (India)', 'smartmoney77-financial-calculators' ), value: 'in' }
+		{ label: __( 'Auto-detect (recommended)', 'smartmoney77-financial-calculators' ), value: 'auto' }
 	];
+	Object.keys( data.languages ).forEach( function ( code ) {
+		languageOptions.push( { label: data.languages[ code ], value: code } );
+	} );
 
 	/**
 	 * Height preset options.
@@ -93,7 +72,11 @@
 		{ label: '800px', value: 800 },
 		{ label: '900px', value: 900 },
 		{ label: '1000px', value: 1000 },
-		{ label: '1200px', value: 1200 }
+		{ label: '1200px', value: 1200 },
+		{ label: '1400px', value: 1400 },
+		{ label: '1600px', value: 1600 },
+		{ label: '2000px', value: 2000 },
+		{ label: '3000px', value: 3000 }
 	];
 
 	blocks.registerBlockType( 'smartmoney77/calculator', {
@@ -123,6 +106,9 @@
 						value: calculator,
 						options: getCalculatorOptions(),
 						onChange: function ( val ) {
+							if ( val.indexOf( '__' ) === 0 ) {
+								return;
+							}
 							setAttributes( { calculator: val } );
 						}
 					} ),

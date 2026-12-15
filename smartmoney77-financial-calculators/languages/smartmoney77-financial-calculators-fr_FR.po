@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartMoney77 Financial Calculators 2.0.0\n"
+"Language: fr_FR\n"
+"Language-Team: French (France)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: smartmoney77-financial-calculators\n"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Hebrew"
+msgstr "Hébreu"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "Arabic"
+msgstr "Arabe"
+
+msgid "Spanish"
+msgstr "Espagnol"
+
+msgid "Portuguese"
+msgstr "Portugais"
+
+msgid "English (India)"
+msgstr "Anglais (Inde)"
+
+msgid "Financial Planning"
+msgstr "Planification financière"
+
+msgid "Stocks & Indices"
+msgstr "Actions et indices"
+
+msgid "Crypto"
+msgstr "Crypto-monnaies"
+
+msgid "Commodities"
+msgstr "Matières premières"
+
+msgid "Powered by"
+msgstr "Propulsé par"
+
+msgid "SmartMoney77 Financial Calculators"
+msgstr "SmartMoney77 – Calculateurs financiers"
+
+msgid "SmartMoney77"
+msgstr "SmartMoney77"
+
+msgid "Default Settings"
+msgstr "Paramètres par défaut"
+
+msgid "Default Language"
+msgstr "Langue par défaut"
+
+msgid "Default Height (px)"
+msgstr "Hauteur par défaut (px)"
+
+msgid "Automatic Height"
+msgstr "Hauteur automatique"
+
+msgid "Show Credit Link"
+msgstr "Afficher le lien de crédit"
+
+msgid "Default Currency"
+msgstr "Devise par défaut"
+
+msgid "Configure the default settings for embedded calculators. These can be overridden per shortcode or block."
+msgstr "Configurez les paramètres par défaut des calculatrices intégrées. Ils peuvent être remplacés par shortcode ou bloc."
+
+msgid "Auto-detect from WordPress locale"
+msgstr "Détection automatique de la langue WordPress"
+
+msgid "Leave at 0 to use each calculator's recommended height (listed below). Any other value applies to every calculator unless a shortcode or block sets its own height."
+msgstr "Laissez 0 pour utiliser la hauteur recommandée de chaque calculateur (indiquée ci-dessous). Toute autre valeur s'applique à tous les calculateurs, sauf si un shortcode ou un bloc fixe sa propre hauteur."
+
+msgid "Resize each calculator to fit its content, so visitors never scroll inside the frame (recommended)"
+msgstr "Adapter chaque calculateur à son contenu pour éviter tout défilement dans le cadre (recommandé)"
+
+msgid "Display \"Powered by SmartMoney77\" below embedded calculators (required by SmartMoney77 embed terms)"
+msgstr "Afficher \"Propulsé par SmartMoney77\" sous les calculatrices intégrées"
+
+msgid "Leave empty for auto-detect"
+msgstr "Laisser vide pour la détection automatique"
+
+msgid "Currency code such as SAR, GBP, EUR, BRL, INR."
+msgstr "Code de devise comme SAR, GBP, EUR, BRL, INR."
+
+msgid "Embed free financial calculators from SmartMoney77 on your WordPress site."
+msgstr "Intégrez des calculatrices financières gratuites de SmartMoney77 sur votre site WordPress."
+
+msgid "Shortcode example:"
+msgstr "Exemple de shortcode :"
+
+msgid "Browse all calculators"
+msgstr "Parcourir toutes les calculatrices"
+
+msgid "Embed information"
+msgstr "Informations d'intégration"
+
+#, php-format
+msgid "Available Calculators (%d)"
+msgstr "Calculateurs disponibles (%d)"
+
+msgid "Calculator"
+msgstr "Calculatrice"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Height"
+msgstr "Hauteur"
+
+msgid "Languages"
+msgstr "Langues"
+
+#, php-format
+msgid "SmartMoney77 Financial Calculators v%s"
+msgstr "SmartMoney77 Financial Calculators v%s"
+
+msgid "SmartMoney77: Please specify a valid calculator. See Settings > SmartMoney77 for available options."
+msgstr "SmartMoney77 : indiquez un calculateur valide. Voir Réglages > SmartMoney77 pour les options."
+
+msgid "SmartMoney77: Please select a calculator in the block settings."
+msgstr "SmartMoney77 : Veuillez sélectionner une calculatrice dans les paramètres du bloc."
+
+msgid "— Select a calculator —"
+msgstr "— Sélectionner une calculatrice —"
+
+msgid "Auto-detect (recommended)"
+msgstr "Détection automatique (recommandé)"
+
+msgid "Auto (recommended)"
+msgstr "Automatique (recommandé)"
+
+msgid "This calculator does not support the selected language. It will fall back to English."
+msgstr "Cette calculatrice ne prend pas en charge la langue sélectionnée. L'anglais sera utilisé."
+
+msgid "Calculator Settings"
+msgstr "Paramètres de la calculatrice"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Currency"
+msgstr "Devise"
+
+msgid "e.g., SAR, GBP, EUR"
+msgstr "Ex., SAR, GBP, EUR"
+
+msgid "Show Scenarios"
+msgstr "Afficher les scénarios"
+
+msgid "Scenario sections are enabled. Recommended height: 1200px."
+msgstr "Les sections de scénarios sont activées. Hauteur recommandée : 1200px."
+
+msgid "Enable additional scenario comparison sections."
+msgstr "Active des sections supplémentaires de comparaison de scénarios."
+
+msgid "Display \"Powered by SmartMoney77\" below the calculator."
+msgstr "Afficher \"Propulsé par SmartMoney77\" sous la calculatrice."
+
+msgid "SmartMoney77 Calculator"
+msgstr "Calculateur SmartMoney77"
+
+msgid "Select a financial calculator from the block settings panel on the right."
+msgstr "Sélectionnez une calculatrice financière dans le panneau de paramètres à droite."
