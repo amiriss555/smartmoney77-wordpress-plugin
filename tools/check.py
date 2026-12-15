@@ -17,7 +17,11 @@ errors = []
 texts = {
     "readme.txt": open(os.path.join(ROOT, "readme.txt"), encoding="utf-8").read(),
     "plugin header": open(os.path.join(ROOT, "smartmoney77-financial-calculators.php"), encoding="utf-8").read().split("*/")[0],
+    # The wordpress.org banner image is rendered from this file (tools/listing/README.md).
+    "listing banner": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", open(os.path.join(TOOLS, "listing", "banner.html"), encoding="utf-8").read())),
 }
+if not re.search(r"\b%d free financial calculators" % n, texts["listing banner"]):
+    errors.append("listing banner does not say %d free financial calculators" % n)
 for name, text in texts.items():
     for m in re.finditer(r"(\d+) (?:free )?(?:financial )?calculators", text):
         if int(m.group(1)) not in (n, 14):  # 14 = the 1.0.0 changelog entry

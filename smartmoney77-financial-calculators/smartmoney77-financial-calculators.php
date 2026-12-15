@@ -3,7 +3,7 @@
  * Plugin Name:       SmartMoney77 Financial Calculators
  * Plugin URI:        https://smartmoney77.com/en/embed
  * Description:       Embed 31 free financial calculators from SmartMoney77: compound interest, FIRE, credit card payoff, S&P 500, Bitcoin, gold and more. 5 languages, 23 currencies, auto height.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Tested up to:      7.2
@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SM77_VERSION', '2.0.0' );
+define( 'SM77_VERSION', '2.0.1' );
 define( 'SM77_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SM77_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SM77_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
