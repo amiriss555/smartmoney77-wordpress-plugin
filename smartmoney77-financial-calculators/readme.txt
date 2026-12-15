@@ -3,7 +3,7 @@ Contributors: smartmoney77
 Tags: financial calculator, compound interest, stock calculator, bitcoin, embed
 Requires at least: 6.1
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -102,12 +102,15 @@ No personal data is sent from your WordPress site. Standard server logs (IP addr
 
 == Screenshots ==
 
-1. The SmartMoney77 block with the grouped calculator list
+1. The SmartMoney77 block in the block editor, with its settings panel
 2. The S&P 500 calculator embedded on a page
 3. Settings page with every calculator and its shortcode
 4. Hebrew site: right-to-left calculator chosen automatically
 
 == Changelog ==
+
+= 2.0.1 =
+* Fix: the block now appears in the block editor (its script loaded before the editor libraries, so the block was missing from the inserter)
 
 = 2.0.0 =
 * 31 calculators, up from 14: S&P 500, Nasdaq 100, Nvidia, Microsoft, Meta, Apple, Tesla, Amazon, Google, Netflix, AMD, Bitcoin, Ethereum, Solana, gold, silver and oil join the planning set
@@ -124,6 +127,9 @@ No personal data is sent from your WordPress site. Standard server logs (IP addr
 * Initial release: 14 financial planning calculators, Gutenberg block, shortcode, settings page
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Fixes the SmartMoney77 block not showing in the block editor. Update recommended.
 
 = 2.0.0 =
 31 calculators (stocks, crypto, gold and more), automatic height and translated admin screens. Existing shortcodes and blocks keep working.

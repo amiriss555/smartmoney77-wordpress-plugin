@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+* Fix: block editor script had no dependencies (no `src/block/index.asset.php`), so it ran before `wp.blocks`/`wp.element` and the block never registered in the editor. Present since 1.0.0.
+
 ## 2.0.0
 
 * 31 calculators (stocks, indices, crypto, commodities join the 14 planning calculators)
