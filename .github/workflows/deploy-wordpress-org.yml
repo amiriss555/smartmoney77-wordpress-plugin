@@ -1,0 +1,28 @@
+# Publishes the plugin to wordpress.org SVN when a version tag (e.g. 2.0.0) is pushed.
+# Needs two repository secrets: SVN_USERNAME (wordpress.org username) and
+# SVN_PASSWORD (the SVN password from https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password).
+name: Deploy to wordpress.org
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check numbers and version against the data
+        run: python3 tools/check.py
+      - name: Check the tag matches the plugin version
+        run: |
+          v=$(grep -m1 "Stable tag:" smartmoney77-financial-calculators/readme.txt | awk '{print $3}')
+          test "$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != Stable tag $v"; exit 1; }
+      - name: WordPress.org plugin deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: smartmoney77-financial-calculators
+          BUILD_DIR: smartmoney77-financial-calculators
