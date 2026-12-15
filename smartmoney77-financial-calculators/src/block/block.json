@@ -2,12 +2,12 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "smartmoney77/calculator",
-	"version": "1.0.0",
+	"version": "2.0.0",
 	"title": "SmartMoney77 Calculator",
 	"category": "embed",
 	"icon": "calculator",
 	"description": "Embed a free multilingual financial calculator from SmartMoney77.",
-	"keywords": [ "calculator", "financial", "compound interest", "fire", "embed" ],
+	"keywords": [ "calculator", "financial", "compound interest", "stocks", "bitcoin" ],
 	"textdomain": "smartmoney77-financial-calculators",
 	"attributes": {
 		"calculator": {

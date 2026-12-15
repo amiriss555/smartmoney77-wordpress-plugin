@@ -1,0 +1,426 @@
+{
+ "Settings": {
+  "he": "הגדרות",
+  "ar": "الإعدادات",
+  "es": "Configuración",
+  "pt": "Configurações",
+  "hi": "सेटिंग्स",
+  "fr": "Paramètres"
+ },
+ "Hebrew": {
+  "he": "עברית",
+  "ar": "العبرية",
+  "es": "Hebreo",
+  "pt": "Hebraico",
+  "hi": "हिब्रू",
+  "fr": "Hébreu"
+ },
+ "English": {
+  "he": "אנגלית",
+  "ar": "الإنجليزية",
+  "es": "Inglés",
+  "pt": "Inglês",
+  "hi": "अंग्रेज़ी",
+  "fr": "Anglais"
+ },
+ "Arabic": {
+  "he": "ערבית",
+  "ar": "العربية",
+  "es": "Árabe",
+  "pt": "Árabe",
+  "hi": "अरबी",
+  "fr": "Arabe"
+ },
+ "Spanish": {
+  "he": "ספרדית",
+  "ar": "الإسبانية",
+  "es": "Español",
+  "pt": "Espanhol",
+  "hi": "स्पेनिश",
+  "fr": "Espagnol"
+ },
+ "Portuguese": {
+  "he": "פורטוגזית",
+  "ar": "البرتغالية",
+  "es": "Portugués",
+  "pt": "Português",
+  "hi": "पुर्तगाली",
+  "fr": "Portugais"
+ },
+ "English (India)": {
+  "he": "אנגלית (הודו)",
+  "ar": "الإنجليزية (الهند)",
+  "es": "Inglés (India)",
+  "pt": "Inglês (Índia)",
+  "hi": "अंग्रेज़ी (भारत)",
+  "fr": "Anglais (Inde)"
+ },
+ "Financial Planning": {
+  "he": "תכנון פיננסי",
+  "ar": "التخطيط المالي",
+  "es": "Planificación financiera",
+  "pt": "Planejamento financeiro",
+  "hi": "वित्तीय योजना",
+  "fr": "Planification financière"
+ },
+ "Stocks & Indices": {
+  "he": "מניות ומדדים",
+  "ar": "الأسهم والمؤشرات",
+  "es": "Acciones e índices",
+  "pt": "Ações e índices",
+  "hi": "स्टॉक और सूचकांक",
+  "fr": "Actions et indices"
+ },
+ "Crypto": {
+  "he": "קריפטו",
+  "ar": "العملات الرقمية",
+  "es": "Criptomonedas",
+  "pt": "Criptomoedas",
+  "hi": "क्रिप्टो",
+  "fr": "Crypto-monnaies"
+ },
+ "Commodities": {
+  "he": "סחורות",
+  "ar": "السلع",
+  "es": "Materias primas",
+  "pt": "Commodities",
+  "hi": "कमोडिटीज़",
+  "fr": "Matières premières"
+ },
+ "Powered by": {
+  "he": "מופעל על ידי",
+  "ar": "مدعوم من",
+  "es": "Desarrollado por",
+  "pt": "Desenvolvido por",
+  "hi": "द्वारा संचालित",
+  "fr": "Propulsé par"
+ },
+ "SmartMoney77 Financial Calculators": {
+  "he": "SmartMoney77 – מחשבונים פיננסיים",
+  "ar": "SmartMoney77 – حاسبات مالية",
+  "es": "SmartMoney77 – Calculadoras financieras",
+  "pt": "SmartMoney77 – Calculadoras financeiras",
+  "hi": "SmartMoney77 – वित्तीय कैलकुलेटर",
+  "fr": "SmartMoney77 – Calculateurs financiers"
+ },
+ "SmartMoney77": {
+  "he": "SmartMoney77",
+  "ar": "SmartMoney77",
+  "es": "SmartMoney77",
+  "pt": "SmartMoney77",
+  "hi": "SmartMoney77",
+  "fr": "SmartMoney77"
+ },
+ "Default Settings": {
+  "he": "הגדרות ברירת מחדל",
+  "ar": "الإعدادات الافتراضية",
+  "es": "Configuración predeterminada",
+  "pt": "Configurações padrão",
+  "hi": "डिफ़ॉल्ट सेटिंग्स",
+  "fr": "Paramètres par défaut"
+ },
+ "Default Language": {
+  "he": "שפת ברירת מחדל",
+  "ar": "اللغة الافتراضية",
+  "es": "Idioma predeterminado",
+  "pt": "Idioma padrão",
+  "hi": "डिफ़ॉल्ट भाषा",
+  "fr": "Langue par défaut"
+ },
+ "Default Height (px)": {
+  "he": "גובה ברירת מחדל (px)",
+  "ar": "الارتفاع الافتراضي (px)",
+  "es": "Altura predeterminada (px)",
+  "pt": "Altura padrão (px)",
+  "hi": "डिफ़ॉल्ट ऊंचाई (px)",
+  "fr": "Hauteur par défaut (px)"
+ },
+ "Automatic Height": {
+  "he": "גובה אוטומטי",
+  "ar": "ارتفاع تلقائي",
+  "es": "Altura automática",
+  "pt": "Altura automática",
+  "hi": "स्वचालित ऊंचाई",
+  "fr": "Hauteur automatique"
+ },
+ "Show Credit Link": {
+  "he": "הצג קישור קרדיט",
+  "ar": "عرض رابط الائتمان",
+  "es": "Mostrar enlace de crédito",
+  "pt": "Mostrar link de crédito",
+  "hi": "क्रेडिट लिंक दिखाएं",
+  "fr": "Afficher le lien de crédit"
+ },
+ "Default Currency": {
+  "he": "מטבע ברירת מחדל",
+  "ar": "العملة الافتراضية",
+  "es": "Moneda predeterminada",
+  "pt": "Moeda padrão",
+  "hi": "डिफ़ॉल्ट मुद्रा",
+  "fr": "Devise par défaut"
+ },
+ "Configure the default settings for embedded calculators. These can be overridden per shortcode or block.": {
+  "he": "הגדר את ברירות המחדל למחשבונים המוטמעים. ניתן לדרוס הגדרות אלו בכל שורטקוד או בלוק.",
+  "ar": "قم بتكوين الإعدادات الافتراضية للحاسبات المضمنة. يمكن تجاوزها في كل شورتكود أو بلوك.",
+  "es": "Configura los ajustes predeterminados para las calculadoras. Se pueden anular por shortcode o bloque.",
+  "pt": "Configure os padrões para as calculadoras incorporadas. Podem ser substituídos por shortcode ou bloco.",
+  "hi": "एम्बेडेड कैलकुलेटर के लिए डिफ़ॉल्ट सेटिंग्स कॉन्फ़िगर करें। इन्हें शॉर्टकोड या ब्लॉक में ओवरराइड किया जा सकता है।",
+  "fr": "Configurez les paramètres par défaut des calculatrices intégrées. Ils peuvent être remplacés par shortcode ou bloc."
+ },
+ "Auto-detect from WordPress locale": {
+  "he": "זיהוי אוטומטי משפת וורדפרס",
+  "ar": "كشف تلقائي من لغة ووردبريس",
+  "es": "Detectar automáticamente del idioma de WordPress",
+  "pt": "Detectar automaticamente do idioma do WordPress",
+  "hi": "वर्डप्रेस भाषा से स्वतः पता लगाएं",
+  "fr": "Détection automatique de la langue WordPress"
+ },
+ "Leave at 0 to use each calculator's recommended height (listed below). Any other value applies to every calculator unless a shortcode or block sets its own height.": {
+  "he": "השאירו 0 כדי להשתמש בגובה המומלץ של כל מחשבון (ברשימה למטה). כל ערך אחר יחול על כל המחשבונים, אלא אם שורטקוד או בלוק קובעים גובה משלהם.",
+  "ar": "اترك القيمة 0 لاستخدام الارتفاع الموصى به لكل حاسبة (مذكور أدناه). أي قيمة أخرى تُطبَّق على جميع الحاسبات ما لم يحدد رمز قصير أو مكوّن ارتفاعًا خاصًا به.",
+  "es": "Deja 0 para usar la altura recomendada de cada calculadora (indicada abajo). Cualquier otro valor se aplica a todas las calculadoras, salvo que un shortcode o bloque fije su propia altura.",
+  "pt": "Deixe 0 para usar a altura recomendada de cada calculadora (listada abaixo). Qualquer outro valor vale para todas as calculadoras, a menos que um shortcode ou bloco defina a própria altura.",
+  "hi": "हर कैलकुलेटर की सुझाई गई ऊंचाई (नीचे सूची में) इस्तेमाल करने के लिए 0 रखें। कोई और मान सभी कैलकुलेटर पर लागू होगा, जब तक कोई शॉर्टकोड या ब्लॉक अपनी ऊंचाई तय न करे।",
+  "fr": "Laissez 0 pour utiliser la hauteur recommandée de chaque calculateur (indiquée ci-dessous). Toute autre valeur s'applique à tous les calculateurs, sauf si un shortcode ou un bloc fixe sa propre hauteur."
+ },
+ "Resize each calculator to fit its content, so visitors never scroll inside the frame (recommended)": {
+  "he": "התאמת גובה כל מחשבון לתוכן שלו, כך שהגולשים לא יגללו בתוך המסגרת (מומלץ)",
+  "ar": "تغيير حجم كل حاسبة لتناسب محتواها، فلا يضطر الزوار للتمرير داخل الإطار (موصى به)",
+  "es": "Ajustar cada calculadora a su contenido para que nadie tenga que desplazarse dentro del marco (recomendado)",
+  "pt": "Ajustar cada calculadora ao conteúdo, para ninguém precisar rolar dentro do quadro (recomendado)",
+  "hi": "हर कैलकुलेटर को उसकी सामग्री के अनुसार आकार दें, ताकि विज़िटर को फ़्रेम के अंदर स्क्रॉल न करना पड़े (अनुशंसित)",
+  "fr": "Adapter chaque calculateur à son contenu pour éviter tout défilement dans le cadre (recommandé)"
+ },
+ "Display \"Powered by SmartMoney77\" below embedded calculators (required by SmartMoney77 embed terms)": {
+  "he": "הצג \"מופעל על ידי SmartMoney77\" מתחת למחשבונים המוטמעים",
+  "ar": "عرض \"مدعوم من SmartMoney77\" أسفل الحاسبات المضمنة",
+  "es": "Mostrar \"Desarrollado por SmartMoney77\" debajo de las calculadoras",
+  "pt": "Exibir \"Desenvolvido por SmartMoney77\" abaixo das calculadoras",
+  "hi": "कैलकुलेटर के नीचे \"SmartMoney77 द्वारा संचालित\" प्रदर्शित करें",
+  "fr": "Afficher \"Propulsé par SmartMoney77\" sous les calculatrices intégrées"
+ },
+ "Leave empty for auto-detect": {
+  "he": "השאר ריק לזיהוי אוטומטי",
+  "ar": "اتركه فارغاً للكشف التلقائي",
+  "es": "Dejar vacío para detección automática",
+  "pt": "Deixe vazio para detecção automática",
+  "hi": "स्वतः पता लगाने के लिए खाली छोड़ें",
+  "fr": "Laisser vide pour la détection automatique"
+ },
+ "Currency code such as SAR, GBP, EUR, BRL, INR.": {
+  "he": "קוד מטבע כגון SAR, GBP, EUR, BRL, INR.",
+  "ar": "رمز العملة مثل SAR، GBP، EUR، BRL، INR.",
+  "es": "Código de moneda como SAR, GBP, EUR, BRL, INR.",
+  "pt": "Código de moeda como SAR, GBP, EUR, BRL, INR.",
+  "hi": "मुद्रा कोड जैसे SAR, GBP, EUR, BRL, INR।",
+  "fr": "Code de devise comme SAR, GBP, EUR, BRL, INR."
+ },
+ "Embed free financial calculators from SmartMoney77 on your WordPress site.": {
+  "he": "הטמע מחשבונים פיננסיים חינמיים מ-SmartMoney77 באתר הוורדפרס שלך.",
+  "ar": "قم بتضمين حاسبات مالية مجانية من SmartMoney77 في موقع ووردبريس الخاص بك.",
+  "es": "Inserta calculadoras financieras gratuitas de SmartMoney77 en tu sitio WordPress.",
+  "pt": "Incorpore calculadoras financeiras gratuitas do SmartMoney77 no seu site WordPress.",
+  "hi": "अपनी वर्डप्रेस साइट पर SmartMoney77 के मुफ्त वित्तीय कैलकुलेटर एम्बेड करें।",
+  "fr": "Intégrez des calculatrices financières gratuites de SmartMoney77 sur votre site WordPress."
+ },
+ "Shortcode example:": {
+  "he": "דוגמת שורטקוד:",
+  "ar": "مثال شورتكود:",
+  "es": "Ejemplo de shortcode:",
+  "pt": "Exemplo de shortcode:",
+  "hi": "शॉर्टकोड उदाहरण:",
+  "fr": "Exemple de shortcode :"
+ },
+ "Browse all calculators": {
+  "he": "עיין בכל המחשבונים",
+  "ar": "تصفح جميع الحاسبات",
+  "es": "Ver todas las calculadoras",
+  "pt": "Ver todas as calculadoras",
+  "hi": "सभी कैलकुलेटर देखें",
+  "fr": "Parcourir toutes les calculatrices"
+ },
+ "Embed information": {
+  "he": "מידע על הטמעה",
+  "ar": "معلومات التضمين",
+  "es": "Información de inserción",
+  "pt": "Informações de incorporação",
+  "hi": "एम्बेड जानकारी",
+  "fr": "Informations d'intégration"
+ },
+ "Available Calculators (%d)": {
+  "he": "מחשבונים זמינים (%d)",
+  "ar": "الحاسبات المتاحة (%d)",
+  "es": "Calculadoras disponibles (%d)",
+  "pt": "Calculadoras disponíveis (%d)",
+  "hi": "उपलब्ध कैलकुलेटर (%d)",
+  "fr": "Calculateurs disponibles (%d)"
+ },
+ "Calculator": {
+  "he": "מחשבון",
+  "ar": "الحاسبة",
+  "es": "Calculadora",
+  "pt": "Calculadora",
+  "hi": "कैलकुलेटर",
+  "fr": "Calculatrice"
+ },
+ "Shortcode": {
+  "he": "שורטקוד",
+  "ar": "الرمز القصير",
+  "es": "Shortcode",
+  "pt": "Shortcode",
+  "hi": "शॉर्टकोड",
+  "fr": "Shortcode"
+ },
+ "Height": {
+  "he": "גובה",
+  "ar": "الارتفاع",
+  "es": "Altura",
+  "pt": "Altura",
+  "hi": "ऊंचाई",
+  "fr": "Hauteur"
+ },
+ "Languages": {
+  "he": "שפות",
+  "ar": "اللغات",
+  "es": "Idiomas",
+  "pt": "Idiomas",
+  "hi": "भाषाएं",
+  "fr": "Langues"
+ },
+ "SmartMoney77 Financial Calculators v%s": {
+  "he": "SmartMoney77 Financial Calculators v%s",
+  "ar": "SmartMoney77 Financial Calculators v%s",
+  "es": "SmartMoney77 Financial Calculators v%s",
+  "pt": "SmartMoney77 Financial Calculators v%s",
+  "hi": "SmartMoney77 Financial Calculators v%s",
+  "fr": "SmartMoney77 Financial Calculators v%s"
+ },
+ "SmartMoney77: Please specify a valid calculator. See Settings > SmartMoney77 for available options.": {
+  "he": "SmartMoney77: נא לציין מחשבון תקין. הרשימה המלאה בהגדרות > SmartMoney77.",
+  "ar": "SmartMoney77: يرجى تحديد حاسبة صالحة. القائمة الكاملة في الإعدادات > SmartMoney77.",
+  "es": "SmartMoney77: indica una calculadora válida. Consulta Ajustes > SmartMoney77 para ver las opciones.",
+  "pt": "SmartMoney77: informe uma calculadora válida. Veja Configurações > SmartMoney77 para as opções.",
+  "hi": "SmartMoney77: कृपया एक मान्य कैलकुलेटर बताएं। विकल्पों के लिए सेटिंग्स > SmartMoney77 देखें।",
+  "fr": "SmartMoney77 : indiquez un calculateur valide. Voir Réglages > SmartMoney77 pour les options."
+ },
+ "SmartMoney77: Please select a calculator in the block settings.": {
+  "he": "SmartMoney77: נא לבחור מחשבון בהגדרות הבלוק.",
+  "ar": "SmartMoney77: يرجى اختيار حاسبة في إعدادات البلوك.",
+  "es": "SmartMoney77: Selecciona una calculadora en la configuración del bloque.",
+  "pt": "SmartMoney77: Selecione uma calculadora nas configurações do bloco.",
+  "hi": "SmartMoney77: कृपया ब्लॉक सेटिंग्स में एक कैलकुलेटर चुनें।",
+  "fr": "SmartMoney77 : Veuillez sélectionner une calculatrice dans les paramètres du bloc."
+ },
+ "— Select a calculator —": {
+  "he": "— בחר מחשבון —",
+  "ar": "— اختر حاسبة —",
+  "es": "— Seleccionar calculadora —",
+  "pt": "— Selecionar calculadora —",
+  "hi": "— कैलकुलेटर चुनें —",
+  "fr": "— Sélectionner une calculatrice —"
+ },
+ "Auto-detect (recommended)": {
+  "he": "זיהוי אוטומטי (מומלץ)",
+  "ar": "كشف تلقائي (موصى به)",
+  "es": "Detectar automáticamente (recomendado)",
+  "pt": "Detectar automaticamente (recomendado)",
+  "hi": "स्वतः पता लगाएं (अनुशंसित)",
+  "fr": "Détection automatique (recommandé)"
+ },
+ "Auto (recommended)": {
+  "he": "אוטומטי (מומלץ)",
+  "ar": "تلقائي (موصى به)",
+  "es": "Automático (recomendado)",
+  "pt": "Automático (recomendado)",
+  "hi": "स्वचालित (अनुशंसित)",
+  "fr": "Automatique (recommandé)"
+ },
+ "This calculator does not support the selected language. It will fall back to English.": {
+  "he": "המחשבון הזה לא תומך בשפה שנבחרה. ייעשה שימוש באנגלית.",
+  "ar": "هذه الحاسبة لا تدعم اللغة المحددة. سيتم الرجوع إلى الإنجليزية.",
+  "es": "Esta calculadora no soporta el idioma seleccionado. Se usará inglés.",
+  "pt": "Esta calculadora não suporta o idioma selecionado. Será usado inglês.",
+  "hi": "यह कैलकुलेटर चयनित भाषा का समर्थन नहीं करता। अंग्रेज़ी का उपयोग किया जाएगा।",
+  "fr": "Cette calculatrice ne prend pas en charge la langue sélectionnée. L'anglais sera utilisé."
+ },
+ "Calculator Settings": {
+  "he": "הגדרות מחשבון",
+  "ar": "إعدادات الحاسبة",
+  "es": "Configuración de calculadora",
+  "pt": "Configurações da calculadora",
+  "hi": "कैलकुलेटर सेटिंग्स",
+  "fr": "Paramètres de la calculatrice"
+ },
+ "Language": {
+  "he": "שפה",
+  "ar": "اللغة",
+  "es": "Idioma",
+  "pt": "Idioma",
+  "hi": "भाषा",
+  "fr": "Langue"
+ },
+ "Currency": {
+  "he": "מטבע",
+  "ar": "العملة",
+  "es": "Moneda",
+  "pt": "Moeda",
+  "hi": "मुद्रा",
+  "fr": "Devise"
+ },
+ "e.g., SAR, GBP, EUR": {
+  "he": "לדוגמה: SAR, GBP, EUR",
+  "ar": "مثلاً: SAR، GBP، EUR",
+  "es": "Ej., SAR, GBP, EUR",
+  "pt": "Ex., SAR, GBP, EUR",
+  "hi": "उदा., SAR, GBP, EUR",
+  "fr": "Ex., SAR, GBP, EUR"
+ },
+ "Show Scenarios": {
+  "he": "הצגת תרחישים",
+  "ar": "عرض السيناريوهات",
+  "es": "Mostrar escenarios",
+  "pt": "Mostrar cenários",
+  "hi": "परिदृश्य दिखाएं",
+  "fr": "Afficher les scénarios"
+ },
+ "Scenario sections are enabled. Recommended height: 1200px.": {
+  "he": "אזורי התרחישים מופעלים. גובה מומלץ: 1200px.",
+  "ar": "أقسام السيناريوهات مفعّلة. الارتفاع الموصى به: 1200px.",
+  "es": "Las secciones de escenarios están activadas. Altura recomendada: 1200px.",
+  "pt": "As seções de cenários estão ativadas. Altura recomendada: 1200px.",
+  "hi": "परिदृश्य अनुभाग चालू हैं। सुझाई गई ऊंचाई: 1200px।",
+  "fr": "Les sections de scénarios sont activées. Hauteur recommandée : 1200px."
+ },
+ "Enable additional scenario comparison sections.": {
+  "he": "הפעלת אזורי השוואת תרחישים נוספים.",
+  "ar": "تفعيل أقسام إضافية لمقارنة السيناريوهات.",
+  "es": "Activa secciones adicionales para comparar escenarios.",
+  "pt": "Ativa seções extras de comparação de cenários.",
+  "hi": "अतिरिक्त परिदृश्य तुलना अनुभाग चालू करें।",
+  "fr": "Active des sections supplémentaires de comparaison de scénarios."
+ },
+ "Display \"Powered by SmartMoney77\" below the calculator.": {
+  "he": "הצג \"מופעל על ידי SmartMoney77\" מתחת למחשבון.",
+  "ar": "عرض \"مدعوم من SmartMoney77\" أسفل الحاسبة.",
+  "es": "Mostrar \"Desarrollado por SmartMoney77\" debajo de la calculadora.",
+  "pt": "Exibir \"Desenvolvido por SmartMoney77\" abaixo da calculadora.",
+  "hi": "कैलकुलेटर के नीचे \"SmartMoney77 द्वारा संचालित\" प्रदर्शित करें।",
+  "fr": "Afficher \"Propulsé par SmartMoney77\" sous la calculatrice."
+ },
+ "SmartMoney77 Calculator": {
+  "he": "מחשבון SmartMoney77",
+  "ar": "حاسبة SmartMoney77",
+  "es": "Calculadora SmartMoney77",
+  "pt": "Calculadora SmartMoney77",
+  "hi": "SmartMoney77 कैलकुलेटर",
+  "fr": "Calculateur SmartMoney77"
+ },
+ "Select a financial calculator from the block settings panel on the right.": {
+  "he": "בחר מחשבון פיננסי מפאנל ההגדרות בצד ימין.",
+  "ar": "اختر حاسبة مالية من لوحة الإعدادات على اليمين.",
+  "es": "Selecciona una calculadora financiera en el panel de configuración de la derecha.",
+  "pt": "Selecione uma calculadora financeira no painel de configurações à direita.",
+  "hi": "दाईं ओर सेटिंग्स पैनल से एक वित्तीय कैलकुलेटर चुनें।",
+  "fr": "Sélectionnez une calculatrice financière dans le panneau de paramètres à droite."
+ }
+}

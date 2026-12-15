@@ -7,7 +7,7 @@
  */
 
 /*
- * Copyright (C) 2024 SmartMoney77
+ * Copyright (C) 2024-2026 SmartMoney77
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -96,6 +96,14 @@ class SM77_Settings {
 		);
 
 		add_settings_field(
+			'sm77_auto_height',
+			__( 'Automatic Height', 'smartmoney77-financial-calculators' ),
+			array( __CLASS__, 'field_auto_height' ),
+			'smartmoney77',
+			'sm77_general'
+		);
+
+		add_settings_field(
 			'sm77_show_credit',
 			__( 'Show Credit Link', 'smartmoney77-financial-calculators' ),
 			array( __CLASS__, 'field_show_credit' ),
@@ -122,20 +130,23 @@ class SM77_Settings {
 		$defaults  = sm77_get_defaults();
 		$sanitized = array();
 
-		$valid_langs = array( 'auto', 'he', 'en', 'ar', 'es', 'pt', 'in' );
+		$valid_langs               = array( 'auto', 'he', 'en', 'ar', 'es', 'pt', 'in' );
 		$sanitized['default_lang'] = isset( $input['default_lang'] ) && in_array( $input['default_lang'], $valid_langs, true )
 			? $input['default_lang']
 			: $defaults['default_lang'];
 
-		$sanitized['default_height'] = isset( $input['default_height'] )
-			? max( 400, min( 1500, absint( $input['default_height'] ) ) )
-			: $defaults['default_height'];
+		$height                      = isset( $input['default_height'] ) ? absint( $input['default_height'] ) : 0;
+		$sanitized['default_height'] = 0 === $height ? 0 : max( 400, min( 4000, $height ) );
+
+		$sanitized['auto_height'] = ! empty( $input['auto_height'] ) ? 1 : 0;
 
 		$sanitized['show_credit'] = ! empty( $input['show_credit'] ) ? 1 : 0;
 
 		$sanitized['default_currency'] = isset( $input['default_currency'] )
-			? sanitize_text_field( $input['default_currency'] )
+			? sm77_sanitize_currency( $input['default_currency'] )
 			: '';
+
+		$sanitized['settings_version'] = 2;
 
 		return $sanitized;
 	}
@@ -155,8 +166,8 @@ class SM77_Settings {
 	 * @return void
 	 */
 	public static function field_default_lang() {
-		$settings = get_option( 'sm77_settings', sm77_get_defaults() );
-		$current  = isset( $settings['default_lang'] ) ? $settings['default_lang'] : 'auto';
+		$settings = sm77_get_settings();
+		$current  = $settings['default_lang'];
 		$langs    = sm77_get_languages();
 		?>
 		<select name="sm77_settings[default_lang]" id="sm77_default_lang">
@@ -178,14 +189,30 @@ class SM77_Settings {
 	 * @return void
 	 */
 	public static function field_default_height() {
-		$settings = get_option( 'sm77_settings', sm77_get_defaults() );
-		$height   = isset( $settings['default_height'] ) ? absint( $settings['default_height'] ) : 700;
+		$settings = sm77_get_settings();
+		$height   = absint( $settings['default_height'] );
 		?>
 		<input type="number" name="sm77_settings[default_height]" id="sm77_default_height"
-			value="<?php echo esc_attr( $height ); ?>" min="400" max="1500" step="50" class="small-text">
+			value="<?php echo esc_attr( $height ); ?>" min="0" max="4000" step="50" class="small-text">
 		<p class="description">
-			<?php esc_html_e( 'Default iframe height in pixels. Each calculator has its own recommended height which takes priority unless overridden.', 'smartmoney77-financial-calculators' ); ?>
+			<?php esc_html_e( 'Leave at 0 to use each calculator\'s recommended height (listed below). Any other value applies to every calculator unless a shortcode or block sets its own height.', 'smartmoney77-financial-calculators' ); ?>
 		</p>
+		<?php
+	}
+
+	/**
+	 * Automatic height field.
+	 *
+	 * @return void
+	 */
+	public static function field_auto_height() {
+		$settings = sm77_get_settings();
+		?>
+		<label>
+			<input type="checkbox" name="sm77_settings[auto_height]" id="sm77_auto_height" value="1"
+				<?php checked( ! empty( $settings['auto_height'] ) ); ?>>
+			<?php esc_html_e( 'Resize each calculator to fit its content, so visitors never scroll inside the frame (recommended)', 'smartmoney77-financial-calculators' ); ?>
+		</label>
 		<?php
 	}
 
@@ -195,8 +222,8 @@ class SM77_Settings {
 	 * @return void
 	 */
 	public static function field_show_credit() {
-		$settings    = get_option( 'sm77_settings', sm77_get_defaults() );
-		$show_credit = ! isset( $settings['show_credit'] ) || ! empty( $settings['show_credit'] );
+		$settings    = sm77_get_settings();
+		$show_credit = ! empty( $settings['show_credit'] );
 		?>
 		<label>
 			<input type="checkbox" name="sm77_settings[show_credit]" id="sm77_show_credit" value="1"
@@ -212,8 +239,8 @@ class SM77_Settings {
 	 * @return void
 	 */
 	public static function field_default_currency() {
-		$settings = get_option( 'sm77_settings', sm77_get_defaults() );
-		$currency = isset( $settings['default_currency'] ) ? $settings['default_currency'] : '';
+		$settings = sm77_get_settings();
+		$currency = $settings['default_currency'];
 		?>
 		<input type="text" name="sm77_settings[default_currency]" id="sm77_default_currency"
 			value="<?php echo esc_attr( $currency ); ?>" class="regular-text"
@@ -233,7 +260,9 @@ class SM77_Settings {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$calcs = sm77_get_calculators();
+		$calcs  = sm77_get_calculators();
+		$groups = sm77_get_group_labels();
+		$lang   = sm77_get_admin_lang();
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'SmartMoney77 Financial Calculators', 'smartmoney77-financial-calculators' ); ?></h1>
@@ -245,11 +274,11 @@ class SM77_Settings {
 					<code>[smartmoney77 calculator="compound-interest"]</code>
 				</p>
 				<p>
-					<a href="<?php echo esc_url( 'https://smartmoney77.com/en/calculators' ); ?>" target="_blank" rel="noopener noreferrer">
+					<a href="<?php echo esc_url( 'https://smartmoney77.com/' . $lang . '/calculators' ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Browse all calculators', 'smartmoney77-financial-calculators' ); ?>
 					</a>
 					&nbsp;|&nbsp;
-					<a href="<?php echo esc_url( 'https://smartmoney77.com/en/embed' ); ?>" target="_blank" rel="noopener noreferrer">
+					<a href="<?php echo esc_url( 'https://smartmoney77.com/' . $lang . '/embed' ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Embed information', 'smartmoney77-financial-calculators' ); ?>
 					</a>
 				</p>
@@ -263,24 +292,43 @@ class SM77_Settings {
 				?>
 			</form>
 
-			<h2><?php esc_html_e( 'Available Calculators', 'smartmoney77-financial-calculators' ); ?></h2>
-			<table class="widefat striped" style="max-width:800px;">
+			<h2>
+				<?php
+				/* translators: %d: number of calculators */
+				printf( esc_html__( 'Available Calculators (%d)', 'smartmoney77-financial-calculators' ), count( $calcs ) );
+				?>
+			</h2>
+			<table class="widefat striped" style="max-width:900px;">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Calculator', 'smartmoney77-financial-calculators' ); ?></th>
-						<th><?php esc_html_e( 'Slug', 'smartmoney77-financial-calculators' ); ?></th>
+						<th><?php esc_html_e( 'Shortcode', 'smartmoney77-financial-calculators' ); ?></th>
 						<th><?php esc_html_e( 'Height', 'smartmoney77-financial-calculators' ); ?></th>
 						<th><?php esc_html_e( 'Languages', 'smartmoney77-financial-calculators' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
-					<?php foreach ( $calcs as $slug => $calc ) : ?>
+					<?php foreach ( $groups as $group_key => $group_label ) : ?>
 						<tr>
-							<td><?php echo esc_html( $calc['name'] ); ?></td>
-							<td><code><?php echo esc_html( $slug ); ?></code></td>
-							<td><?php echo esc_html( $calc['height'] ); ?>px</td>
-							<td><?php echo esc_html( implode( ', ', $calc['langs'] ) ); ?></td>
+							<th colspan="4"><strong><?php echo esc_html( $group_label ); ?></strong></th>
 						</tr>
+						<?php foreach ( $calcs as $slug => $calc ) : ?>
+							<?php
+							if ( $calc['group'] !== $group_key ) {
+								continue;
+							}
+							?>
+							<tr>
+								<td>
+									<a href="<?php echo esc_url( 'https://smartmoney77.com/' . $lang . '/' . $slug ); ?>" target="_blank" rel="noopener noreferrer">
+										<?php echo esc_html( sm77_get_calculator_name( $slug, $lang ) ); ?>
+									</a>
+								</td>
+								<td><code>[smartmoney77 calculator="<?php echo esc_html( $slug ); ?>"]</code></td>
+								<td><?php echo esc_html( $calc['height'] ); ?>px</td>
+								<td><?php echo esc_html( implode( ', ', $calc['langs'] ) ); ?></td>
+							</tr>
+						<?php endforeach; ?>
 					<?php endforeach; ?>
 				</tbody>
 			</table>

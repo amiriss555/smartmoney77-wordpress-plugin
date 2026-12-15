@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartMoney77 Financial Calculators 2.0.0\n"
+"Language: he_IL\n"
+"Language-Team: Hebrew\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: smartmoney77-financial-calculators\n"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Hebrew"
+msgstr "עברית"
+
+msgid "English"
+msgstr "אנגלית"
+
+msgid "Arabic"
+msgstr "ערבית"
+
+msgid "Spanish"
+msgstr "ספרדית"
+
+msgid "Portuguese"
+msgstr "פורטוגזית"
+
+msgid "English (India)"
+msgstr "אנגלית (הודו)"
+
+msgid "Financial Planning"
+msgstr "תכנון פיננסי"
+
+msgid "Stocks & Indices"
+msgstr "מניות ומדדים"
+
+msgid "Crypto"
+msgstr "קריפטו"
+
+msgid "Commodities"
+msgstr "סחורות"
+
+msgid "Powered by"
+msgstr "מופעל על ידי"
+
+msgid "SmartMoney77 Financial Calculators"
+msgstr "SmartMoney77 – מחשבונים פיננסיים"
+
+msgid "SmartMoney77"
+msgstr "SmartMoney77"
+
+msgid "Default Settings"
+msgstr "הגדרות ברירת מחדל"
+
+msgid "Default Language"
+msgstr "שפת ברירת מחדל"
+
+msgid "Default Height (px)"
+msgstr "גובה ברירת מחדל (px)"
+
+msgid "Automatic Height"
+msgstr "גובה אוטומטי"
+
+msgid "Show Credit Link"
+msgstr "הצג קישור קרדיט"
+
+msgid "Default Currency"
+msgstr "מטבע ברירת מחדל"
+
+msgid "Configure the default settings for embedded calculators. These can be overridden per shortcode or block."
+msgstr "הגדר את ברירות המחדל למחשבונים המוטמעים. ניתן לדרוס הגדרות אלו בכל שורטקוד או בלוק."
+
+msgid "Auto-detect from WordPress locale"
+msgstr "זיהוי אוטומטי משפת וורדפרס"
+
+msgid "Leave at 0 to use each calculator's recommended height (listed below). Any other value applies to every calculator unless a shortcode or block sets its own height."
+msgstr "השאירו 0 כדי להשתמש בגובה המומלץ של כל מחשבון (ברשימה למטה). כל ערך אחר יחול על כל המחשבונים, אלא אם שורטקוד או בלוק קובעים גובה משלהם."
+
+msgid "Resize each calculator to fit its content, so visitors never scroll inside the frame (recommended)"
+msgstr "התאמת גובה כל מחשבון לתוכן שלו, כך שהגולשים לא יגללו בתוך המסגרת (מומלץ)"
+
+msgid "Display \"Powered by SmartMoney77\" below embedded calculators (required by SmartMoney77 embed terms)"
+msgstr "הצג \"מופעל על ידי SmartMoney77\" מתחת למחשבונים המוטמעים"
+
+msgid "Leave empty for auto-detect"
+msgstr "השאר ריק לזיהוי אוטומטי"
+
+msgid "Currency code such as SAR, GBP, EUR, BRL, INR."
+msgstr "קוד מטבע כגון SAR, GBP, EUR, BRL, INR."
+
+msgid "Embed free financial calculators from SmartMoney77 on your WordPress site."
+msgstr "הטמע מחשבונים פיננסיים חינמיים מ-SmartMoney77 באתר הוורדפרס שלך."
+
+msgid "Shortcode example:"
+msgstr "דוגמת שורטקוד:"
+
+msgid "Browse all calculators"
+msgstr "עיין בכל המחשבונים"
+
+msgid "Embed information"
+msgstr "מידע על הטמעה"
+
+#, php-format
+msgid "Available Calculators (%d)"
+msgstr "מחשבונים זמינים (%d)"
+
+msgid "Calculator"
+msgstr "מחשבון"
+
+msgid "Shortcode"
+msgstr "שורטקוד"
+
+msgid "Height"
+msgstr "גובה"
+
+msgid "Languages"
+msgstr "שפות"
+
+#, php-format
+msgid "SmartMoney77 Financial Calculators v%s"
+msgstr "SmartMoney77 Financial Calculators v%s"
+
+msgid "SmartMoney77: Please specify a valid calculator. See Settings > SmartMoney77 for available options."
+msgstr "SmartMoney77: נא לציין מחשבון תקין. הרשימה המלאה בהגדרות > SmartMoney77."
+
+msgid "SmartMoney77: Please select a calculator in the block settings."
+msgstr "SmartMoney77: נא לבחור מחשבון בהגדרות הבלוק."
+
+msgid "— Select a calculator —"
+msgstr "— בחר מחשבון —"
+
+msgid "Auto-detect (recommended)"
+msgstr "זיהוי אוטומטי (מומלץ)"
+
+msgid "Auto (recommended)"
+msgstr "אוטומטי (מומלץ)"
+
+msgid "This calculator does not support the selected language. It will fall back to English."
+msgstr "המחשבון הזה לא תומך בשפה שנבחרה. ייעשה שימוש באנגלית."
+
+msgid "Calculator Settings"
+msgstr "הגדרות מחשבון"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Currency"
+msgstr "מטבע"
+
+msgid "e.g., SAR, GBP, EUR"
+msgstr "לדוגמה: SAR, GBP, EUR"
+
+msgid "Show Scenarios"
+msgstr "הצגת תרחישים"
+
+msgid "Scenario sections are enabled. Recommended height: 1200px."
+msgstr "אזורי התרחישים מופעלים. גובה מומלץ: 1200px."
+
+msgid "Enable additional scenario comparison sections."
+msgstr "הפעלת אזורי השוואת תרחישים נוספים."
+
+msgid "Display \"Powered by SmartMoney77\" below the calculator."
+msgstr "הצג \"מופעל על ידי SmartMoney77\" מתחת למחשבון."
+
+msgid "SmartMoney77 Calculator"
+msgstr "מחשבון SmartMoney77"
+
+msgid "Select a financial calculator from the block settings panel on the right."
+msgstr "בחר מחשבון פיננסי מפאנל ההגדרות בצד ימין."
